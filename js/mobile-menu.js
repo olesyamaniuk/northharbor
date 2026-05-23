@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const menuBtnRef = document.querySelector("[data-menu-button]");
-  const navListRef = document.querySelector(".class-navigation-list");
-  const headerRef = document.querySelector(".class-header");
-  const navigationRef = document.querySelector(".class-navigation");
+  const navListRef = document.querySelector(".p-u-navigation-list");
+  const headerRef = document.querySelector(".p-u-header");
+  const navigationRef = document.querySelector(".p-u-navigation");
 
   menuBtnRef.addEventListener("click", () => {
     menuBtnRef.classList.toggle("is-open");
@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     navigationRef.classList.toggle("is-open");
   });
 
-  document.querySelectorAll(".class-navigation-link").forEach((n) =>
+  document.querySelectorAll(".p-u-navigation-link").forEach((n) =>
     n.addEventListener("click", () => {
       navListRef.classList.remove("is-open");
       menuBtnRef.classList.remove("is-open");
@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 function toggleAnswer(element) {
   const answer = element.nextElementSibling;
-  const buttonImg = element.querySelector(".class-toggle-button img");
+  const buttonImg = element.querySelector(".p-u-toggle-button img");
 
   answer.classList.toggle("open");
 
@@ -34,22 +34,3 @@ function toggleAnswer(element) {
     buttonImg.classList.remove("rotated");
   }
 }
-document.addEventListener("DOMContentLoaded", function () {
-  const popup = document.getElementById("cookie-popup");
-  const acceptButton = document.getElementById("accept-cookies");
-  const declineButton = document.getElementById("decline-cookies");
-
-  if (!localStorage.getItem("cookiesAccepted")) {
-    popup.style.display = "block";
-  }
-
-  acceptButton.onclick = function () {
-    localStorage.setItem("cookiesAccepted", "true");
-    popup.style.display = "none";
-  };
-
-  declineButton.onclick = function () {
-    localStorage.setItem("cookiesAccepted", "false");
-    popup.style.display = "none";
-  };
-});
